@@ -1,11 +1,13 @@
 {
     "compilerOptions": {
-      "target": "esnext",
-      "module": "commonjs",
-      "outDir": "out",
-      "sourceMap": true,
-      "moduleResolution": "node",
-      "esModuleInterop": true,
-      "types": ["node"]
-    }
-  }
+        "target": "esnext",
+        "module": "nodenext",
+        "noEmit": true,
+        "strict": false,
+        "allowImportingTsExtensions": true,
+        "erasableSyntaxOnly": true,
+        "verbatimModuleSyntax": true,
+        "types": ["node"]
+    },
+    "include": ["src", "scripts"]
+}

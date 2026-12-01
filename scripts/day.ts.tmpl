@@ -1,0 +1,20 @@
+import * as utils from '../utils.ts';
+
+const example = {
+    input: ``,
+    expected: 0,
+    expectedPartTwo: 0,
+};
+
+const main = (input: string, partTwo = false) => {
+    const lines = input.trim().split('\n');
+
+    return partTwo ? 0 : lines.filter(Boolean).length;
+};
+
+utils.testPart1(main, example);
+const input = await utils.getInputData(YEAR, DAY);
+console.log(`Result 1: ${main(input)}`);
+
+// utils.testPart2(main, example);
+// console.log(`Result 2: ${main(input, true)}`);
