@@ -20,7 +20,7 @@ pnpm day            # today's puzzle, or: pnpm day 2026 1
 node src/2026/day-01.ts
 ```
 
-Each day file checks the example from the puzzle text first, then prints the answers. Once an answer is accepted, pin it with `utils.test(result, answer)`, so `pnpm test` catches regressions.
+`pnpm day` copies the example input from the puzzle page; you add its expected answer. Each day file checks the example first, then prints the answers. Once an answer is accepted, pin it with `utils.test(result, answer)`, so `pnpm test` catches regressions.
 
 ## Commands
 
