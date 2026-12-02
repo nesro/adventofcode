@@ -9,6 +9,25 @@ if (existsSync('.env')) {
     process.loadEnvFile('.env');
 }
 
+export const fetchFromAoc = async (path: string): Promise<string> => {
+    const url = `https://adventofcode.com/${path}`;
+    const headers: Record<string, string> = { 'User-Agent': USER_AGENT };
+    if (process.env.USER_SESSION) {
+        headers.Cookie = `session=${process.env.USER_SESSION}`;
+    }
+
+    let response: Response;
+    try {
+        response = await fetch(url, { headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    } catch (error) {
+        throw new Error(`GET ${url} failed`, { cause: error });
+    }
+    if (!response.ok) {
+        throw new Error(`GET ${url} failed: ${response.status} ${response.statusText}`);
+    }
+    return response.text();
+};
+
 export const getInputData = async (year: number, day: number): Promise<string> => {
     const inputPath = `inputs/${year}/${String(day).padStart(2, '0')}.txt`;
 
@@ -20,21 +39,7 @@ export const getInputData = async (year: number, day: number): Promise<string> =
         throw new Error(`${inputPath} is missing and USER_SESSION is not set in .env`);
     }
 
-    const url = `https://adventofcode.com/${year}/day/${day}/input`;
-    let response: Response;
-    try {
-        response = await fetch(url, {
-            headers: { Cookie: `session=${process.env.USER_SESSION}`, 'User-Agent': USER_AGENT },
-            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-        });
-    } catch (error) {
-        throw new Error(`GET ${url} failed`, { cause: error });
-    }
-    if (!response.ok) {
-        throw new Error(`GET ${url} failed: ${response.status} ${response.statusText}`);
-    }
-
-    const data = await response.text();
+    const data = await fetchFromAoc(`${year}/day/${day}/input`);
     await mkdir(dirname(inputPath), { recursive: true });
     await writeFile(inputPath, data);
     return data;
